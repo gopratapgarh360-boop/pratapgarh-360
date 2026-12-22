@@ -86,12 +86,12 @@ a {
   height: 88vh;
   max-height: 850px;
   background:
-    linear-gradient(90deg,
-      rgba(10,10,10,0.88),
-      rgba(10,10,10,0.45),
-      rgba(10,10,10,0.15)),
-    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=2000')
-    center/cover no-repeat;
+  linear-gradient(
+    rgba(0,0,0,0.10),
+    rgba(0,0,0,0.10)
+  ),
+  url('hero-collage.png')
+  center center / cover no-repeat;
   color: white;
   position: relative;
   display: flex;

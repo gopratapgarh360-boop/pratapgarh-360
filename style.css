@@ -456,3 +456,27 @@ footer > p {
     scroll-behavior: auto !important;
   }
 }
+/* HERO HEADING VISIBILITY FIX */
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero h1 {
+    color: #ffffff !important;
+    font-size: clamp(42px, 8vw, 100px);
+    font-weight: 800;
+    line-height: 1.05;
+    text-shadow: 2px 3px 12px rgba(0, 0, 0, 0.85);
+}
+
+.hero h1 span {
+    color: #e87535 !important;
+    text-shadow: 2px 3px 12px rgba(0, 0, 0, 0.8);
+}
+
+.hero-content p {
+    color: #ffffff !important;
+    text-shadow: 1px 2px 6px #000;
+}

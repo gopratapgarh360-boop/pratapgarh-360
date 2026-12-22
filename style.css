@@ -88,10 +88,9 @@ a {
   background:
   linear-gradient(
     rgba(0,0,0,0.10),
-    rgba(0,0,0,0.10)
+    rgba(0,0,0,0.45)
   ),
-  url('hero-collage.png')
-  center center / cover no-repeat;
+  url('./hero-collage.png') center center / cover no-repeat;
   color: white;
   position: relative;
   display: flex;

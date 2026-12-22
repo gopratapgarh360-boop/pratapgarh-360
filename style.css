@@ -91,7 +91,6 @@ a {
     rgba(0,0,0,0.45)
   ),
   url('./hero-collage.png') center center / cover no-repeat;
-  color: white;
   position: relative;
   display: flex;
   align-items: center;

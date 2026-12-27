@@ -152,6 +152,20 @@
       margin-top: 12px;
     }
 
+    /* PHOTO GALLERY */
+
+    .card-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 10px 10px;
+    }
+
+    .card-gallery img {
+      height: 120px;
+      border-radius: 10px;
+    }
+
     @media(max-width: 600px) {
       .guide-section {
         padding: 60px 6%;
@@ -290,19 +304,50 @@
 
     <div class="guide-grid">
 
+      <!-- BELHA DEVI TEMPLE -->
+
       <article class="guide-card">
-        <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80" alt="Temple architecture">
+
+        <img
+          src="belha-devi-1.jpg"
+          alt="Belha Devi Temple, Pratapgarh"
+        >
+
+        <div class="card-gallery">
+          <img src="belha-devi-2.jpg" alt="Belha Devi Temple photo 2">
+          <img src="belha-devi-3.jpg" alt="Belha Devi Temple photo 3">
+          <img src="belha-devi-4.jpg" alt="Belha Devi Temple photo 4">
+        </div>
 
         <div class="guide-card-content">
-          <small>SPIRITUAL PLACE</small>
-          <h3>Belha Devi Temple</h3>
-          <p>A well-known religious destination associated with Pratapgarh.</p>
+          <small>FAMOUS SHAKTI TEMPLE</small>
 
-          <a class="guide-link" href="https://www.google.com/maps/search/?api=1&query=Belha+Devi+Temple+Pratapgarh" target="_blank" rel="noopener">
-            Explore on Maps ↗
+          <h3>Belha Devi Temple</h3>
+
+          <p>
+            Belha Devi Mandir Pratapgarh ka ek prachin aur prasiddh
+            Shakti Peeth hai, jo Sai River ke kinare sthit hai.
+            Yeh mandir Maa Belha Devi ko samarpit hai, jinhe
+            Pratapgarh ki Nagar Devi bhi maana jata hai.
+            Yahan door-door se shraddhalu Maa ke darshan aur
+            aashirwad lene aate hain.
+          </p>
+
+          <p>📍 Sai River, Bela, Pratapgarh, Uttar Pradesh</p>
+
+          <a
+            class="guide-link"
+            href="https://maps.app.goo.gl/LiPSUUenFwKbUmDb9"
+            target="_blank"
+            rel="noopener"
+          >
+            Get Directions ↗
           </a>
         </div>
+
       </article>
+
+      <!-- BHAKTI MANDIR -->
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Temple architecture">
@@ -318,6 +363,8 @@
         </div>
       </article>
 
+      <!-- SHANI DEV DHAM -->
+
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Temple landscape">
 
@@ -331,6 +378,8 @@
           </a>
         </div>
       </article>
+
+      <!-- MORE LOCAL PLACES -->
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Green outdoor landscape">
@@ -362,36 +411,34 @@
     <div class="guide-grid">
 
       <!-- BOTTLE CHAAT -->
-<article class="guide-card">
 
-  <img src="bottle-chaat-1.jpg"
-       alt="Bottle Chaat - Aloo Tikki Chaat">
+      <article class="guide-card">
 
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0;">
-    <img src="bottle-chaat-2.jpg"
-         alt="Bottle Chaat close-up"
-         style="width:100%; height:120px; object-fit:cover; border-radius:12px;">
+        <img src="bottle-chaat-1.jpg"
+             alt="Bottle Chaat - Aloo Tikki Chaat">
 
-    <img src="bottle-chaat-3.jpg"
-         alt="Bottle Chaat food stall"
-         style="width:100%; height:120px; object-fit:cover; border-radius:12px;">
-  </div>
+        <div class="card-gallery">
+          <img src="bottle-chaat-2.jpg" alt="Bottle Chaat close-up">
+          <img src="bottle-chaat-3.jpg" alt="Bottle Chaat food stall">
+        </div>
 
-  <div class="guide-card-content">
-    <small>LOCAL STREET FOOD</small>
-    <h3>Bottle Chaat</h3>
-    <p>Chaat aur Golgappe.</p>
-    <p>📍 Shri Ram Chauraha, Pratapgarh</p>
-    <p>🕒 4:00 PM – 8:00 PM</p>
+        <div class="guide-card-content">
+          <small>LOCAL STREET FOOD</small>
+          <h3>Bottle Chaat</h3>
+          <p>Chaat aur Golgappe.</p>
+          <p>📍 Shri Ram Chauraha, Pratapgarh</p>
+          <p>🕒 4:00 PM – 8:00 PM</p>
 
-    <a class="guide-link"
-       href="https://maps.app.goo.gl/xxWr1LigeNMGLi9N7?g_st=ac"
-       target="_blank">
-       Get Directions ↗
-    </a>
-  </div>
+          <a class="guide-link"
+             href="https://maps.app.goo.gl/xxWr1LigeNMGLi9N7?g_st=ac"
+             target="_blank"
+             rel="noopener">
+             Get Directions ↗
+          </a>
+        </div>
 
-</article> 
+      </article>
+
       <!-- GENERAL STREET FOOD -->
 
       <article class="guide-card">

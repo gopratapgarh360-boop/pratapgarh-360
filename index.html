@@ -112,6 +112,46 @@
       font-weight: bold;
     }
 
+    /* SEARCH BAR */
+
+    .search-section {
+      padding: 45px 8%;
+      background: #101010;
+      color: white;
+    }
+
+    .search-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin: 12px 0 20px;
+    }
+
+    .search-section h2 span {
+      color: #c49b63;
+    }
+
+    .search-section input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 17px;
+      border: 1px solid #555;
+      border-radius: 10px;
+      background: #1c1c1c;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search-section input:focus {
+      border-color: #c49b63;
+    }
+
+    #searchStatus {
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
     @media(max-width: 600px) {
       .guide-section {
         padding: 60px 6%;
@@ -119,6 +159,10 @@
 
       .guide-card img {
         height: 175px;
+      }
+
+      .search-section {
+        padding: 35px 6%;
       }
     }
   </style>
@@ -140,9 +184,12 @@
 
 <main>
 
+  <!-- HERO SECTION -->
+
   <section class="hero" id="home">
     <div class="hero-content">
       <p class="eyebrow">WELCOME TO YOUR CITY</p>
+
       <h1>DISCOVER<br><span>PRATAPGARH.</span></h1>
 
       <p class="hero-description">
@@ -161,14 +208,19 @@
     <div class="hero-scroll">SCROLL TO EXPLORE ↓</div>
   </section>
 
+  <!-- INTRO -->
+
   <section class="intro" id="about">
     <p class="eyebrow">MORE THAN JUST A CITY</p>
     <h2>Every corner has<br>a <span>story to tell.</span></h2>
+
     <p>
       From local food to hidden places, discover everything
       Pratapgarh has to offer — all in one place.
     </p>
   </section>
+
+  <!-- EXPLORE CATEGORIES -->
 
   <section class="explore section" id="explore">
     <div class="section-heading">
@@ -179,6 +231,7 @@
     </div>
 
     <div class="category-grid">
+
       <a href="#places" class="category-card places">
         <span>01 / DISCOVER</span>
         <h3>Famous Places</h3>
@@ -202,12 +255,33 @@
         <h3>Explore More</h3>
         <p>Discover your city ↗</p>
       </a>
+
     </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+
+  <section class="search-section" id="citySearch">
+    <p class="eyebrow">DISCOVER PRATAPGARH</p>
+
+    <h2>Find your <span>place.</span></h2>
+
+    <input
+      type="search"
+      id="citySearchInput"
+      placeholder="Search temples, food, cafes, shopping..."
+      aria-label="Search Pratapgarh places and businesses"
+    >
+
+    <p id="searchStatus" aria-live="polite">
+      Explore places, food and shopping.
+    </p>
   </section>
 
   <!-- FAMOUS PLACES -->
 
   <section class="guide-section" id="places">
+
     <div class="guide-heading">
       <p class="eyebrow">DISCOVER LOCAL GEMS</p>
       <h2>Popular <span>Places</span></h2>
@@ -218,41 +292,57 @@
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80" alt="Temple architecture">
+
         <div class="guide-card-content">
           <small>SPIRITUAL PLACE</small>
           <h3>Belha Devi Temple</h3>
           <p>A well-known religious destination associated with Pratapgarh.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/?api=1&query=Belha+Devi+Temple+Pratapgarh" target="_blank" rel="noopener">Explore on Maps ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/?api=1&query=Belha+Devi+Temple+Pratapgarh" target="_blank" rel="noopener">
+            Explore on Maps ↗
+          </a>
         </div>
       </article>
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Temple architecture">
+
         <div class="guide-card-content">
           <small>SPIRITUAL PLACE</small>
           <h3>Bhakti Mandir</h3>
           <p>Discover the famous temple at Mangarh, Pratapgarh.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/?api=1&query=Bhakti+Mandir+Mangarh+Pratapgarh" target="_blank" rel="noopener">Explore on Maps ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/?api=1&query=Bhakti+Mandir+Mangarh+Pratapgarh" target="_blank" rel="noopener">
+            Explore on Maps ↗
+          </a>
         </div>
       </article>
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Temple landscape">
+
         <div class="guide-card-content">
           <small>RELIGIOUS DESTINATION</small>
           <h3>Shani Dev Dham</h3>
           <p>Find information and directions to this religious destination.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/?api=1&query=Shani+Dev+Dham+Pratapgarh+UP" target="_blank" rel="noopener">Explore on Maps ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/?api=1&query=Shani+Dev+Dham+Pratapgarh+UP" target="_blank" rel="noopener">
+            Explore on Maps ↗
+          </a>
         </div>
       </article>
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Green outdoor landscape">
+
         <div class="guide-card-content">
           <small>EXPLORE</small>
           <h3>More Local Places</h3>
           <p>Discover more attractions and destinations around the city.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/tourist+places+in+Pratapgarh+Uttar+Pradesh" target="_blank" rel="noopener">Explore on Maps ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/tourist+places+in+Pratapgarh+Uttar+Pradesh" target="_blank" rel="noopener">
+            Explore on Maps ↗
+          </a>
         </div>
       </article>
 
@@ -262,6 +352,7 @@
   <!-- FOOD SECTION -->
 
   <section class="guide-section" id="food">
+
     <div class="guide-heading">
       <p class="eyebrow">A TASTE OF THE CITY</p>
       <h2>Food & <span>Experiences</span></h2>
@@ -270,33 +361,69 @@
 
     <div class="guide-grid">
 
+      <!-- BOTTLE CHAAT -->
+
+      <article class="guide-card">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="Indian chaat">
+
+        <div class="guide-card-content">
+          <small>LOCAL STREET FOOD</small>
+          <h3>Bottle Chaat</h3>
+          <p>Chaat aur Golgappe.</p>
+          <p>📍 Shri Ram Chauraha, Pratapgarh</p>
+          <p>🕓 4:00 PM – 8:00 PM</p>
+
+          <a class="guide-link" href="https://maps.app.goo.gl/xxWr1LigeNMGLi9N7?g_st=ac" target="_blank" rel="noopener">
+            Get Directions ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- GENERAL STREET FOOD -->
+
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="Indian street food">
+
         <div class="guide-card-content">
           <small>LOCAL FLAVOURS</small>
           <h3>Street Food</h3>
           <p>Discover local snacks and popular street food spots.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/street+food+Pratapgarh+UP" target="_blank" rel="noopener">Find Food Spots ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/street+food+Pratapgarh+UP" target="_blank" rel="noopener">
+            Find Food Spots ↗
+          </a>
         </div>
       </article>
 
+      <!-- CAFES -->
+
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cafe interior">
+
         <div class="guide-card-content">
           <small>HANGOUT SPOTS</small>
           <h3>Cafes & Coffee</h3>
           <p>Find cafes and places to spend time with friends.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/cafes+in+Pratapgarh+UP" target="_blank" rel="noopener">Find Cafes ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/cafes+in+Pratapgarh+UP" target="_blank" rel="noopener">
+            Find Cafes ↗
+          </a>
         </div>
       </article>
 
+      <!-- SWEETS -->
+
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Dessert and cake">
+
         <div class="guide-card-content">
           <small>SWEET CORNER</small>
           <h3>Sweets & Desserts</h3>
           <p>Explore sweet shops, bakeries and dessert destinations.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/sweet+shops+Pratapgarh+UP" target="_blank" rel="noopener">Find Sweet Shops ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/sweet+shops+Pratapgarh+UP" target="_blank" rel="noopener">
+            Find Sweet Shops ↗
+          </a>
         </div>
       </article>
 
@@ -306,6 +433,7 @@
   <!-- SHOPPING SECTION -->
 
   <section class="guide-section" id="shopping">
+
     <div class="guide-heading">
       <p class="eyebrow">SHOP LOCAL</p>
       <h2>Markets & <span>Shopping</span></h2>
@@ -316,31 +444,43 @@
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1481437156560-320f2521a9e0?auto=format&fit=crop&w=800&q=80" alt="Shopping market">
+
         <div class="guide-card-content">
           <small>LOCAL MARKET</small>
           <h3>Sadar Bazaar</h3>
           <p>Explore shopping areas and local stores in Pratapgarh.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/Sadar+Bazaar+Pratapgarh+UP" target="_blank" rel="noopener">Explore Market ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/Sadar+Bazaar+Pratapgarh+UP" target="_blank" rel="noopener">
+            Explore Market ↗
+          </a>
         </div>
       </article>
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Clothing store">
+
         <div class="guide-card-content">
           <small>FASHION</small>
           <h3>Clothing & Fashion</h3>
           <p>Discover clothing shops and fashion stores around the city.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/clothing+stores+Pratapgarh+UP" target="_blank" rel="noopener">Explore Shops ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/clothing+stores+Pratapgarh+UP" target="_blank" rel="noopener">
+            Explore Shops ↗
+          </a>
         </div>
       </article>
 
       <article class="guide-card">
         <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=800&q=80" alt="Indian amla">
+
         <div class="guide-card-content">
           <small>LOCAL IDENTITY</small>
           <h3>Pratapgarh Amla</h3>
           <p>Explore products associated with the district's famous amla.</p>
-          <a class="guide-link" href="https://www.google.com/maps/search/Amla+products+Pratapgarh+UP" target="_blank" rel="noopener">Explore Products ↗</a>
+
+          <a class="guide-link" href="https://www.google.com/maps/search/Amla+products+Pratapgarh+UP" target="_blank" rel="noopener">
+            Explore Products ↗
+          </a>
         </div>
       </article>
 
@@ -354,7 +494,10 @@
       <p class="eyebrow">THIS IS YOUR CITY</p>
       <h3>Know a hidden gem in Pratapgarh?</h3>
       <p>Help us make this city guide better by sharing local discoveries.</p>
-      <a href="https://www.google.com/search?q=Pratapgarh+Uttar+Pradesh" target="_blank" rel="noopener">Discover More ↗</a>
+
+      <a href="https://www.google.com/search?q=Pratapgarh+Uttar+Pradesh" target="_blank" rel="noopener">
+        Discover More ↗
+      </a>
     </div>
   </section>
 

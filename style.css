@@ -487,19 +487,19 @@ button {
 
 .food {
   background:
-    url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900')
+    url('./images/cat-food.jpg')
     center/cover;
 }
 
 .shopping {
   background:
-    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900')
+    url('./images/sadar-bazaar.jpg?v=2')
     center/cover;
 }
 
 .more {
   background:
-    url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900')
+    url('./images/cat-more.jpg')
     center/cover;
 }
 
@@ -545,6 +545,63 @@ button {
   margin-top: 12px;
 }
 
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.filter-chip {
+  padding: 8px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+  color: var(--gold);
+}
+
+.filter-chip:focus-visible,
+.search-empty-state button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.search-empty-state {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.search-empty-state[hidden] {
+  display: none;
+}
+
+.search-empty-state .cta-btn {
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 /* GUIDE SECTIONS */
 
 .guide-section {
@@ -577,8 +634,10 @@ button {
 
 .guide-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
+  max-width: 1152px;
+  margin-inline: auto;
 }
 
 .guide-card {
@@ -634,6 +693,107 @@ button {
   display: block;
   user-select: none;
   -webkit-user-drag: none;
+  cursor: zoom-in;
+}
+
+.guide-card > img {
+  cursor: zoom-in;
+}
+
+/* FULLSCREEN PHOTO LIGHTBOX */
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(5, 5, 7, 0.94);
+  color: #f3efe6;
+}
+
+.lightbox-overlay[hidden] {
+  display: none;
+}
+
+.lightbox-dialog {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 1200px);
+  height: min(100%, 900px);
+  outline: none;
+}
+
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0 56px;
+}
+
+.lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100% - 42px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  min-height: 22px;
+  margin-top: 12px;
+  color: #f3efe6;
+  font-size: 14px;
+  text-align: center;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(230, 196, 126, 0.55);
+  border-radius: 50%;
+  background: rgba(24, 24, 29, 0.88);
+  color: #f3efe6;
+  cursor: pointer;
+}
+
+.lightbox-close {
+  top: 0;
+  right: 0;
+  font-size: 19px;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.lightbox-prev {
+  left: 0;
+}
+
+.lightbox-next {
+  right: 0;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
 }
 
 .slider-btn {
@@ -1067,6 +1227,14 @@ footer > p {
   color: #7d776c;
 }
 
+.footer-contact a {
+  color: #d4a853;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
 /* ANIMATIONS */
 
 @keyframes heroReveal {
@@ -1188,6 +1356,20 @@ footer > p {
 
   .slider-track img {
     height: 225px;
+  }
+
+  .lightbox-overlay {
+    padding: 16px;
+  }
+
+  .lightbox-figure {
+    margin: 0 42px;
+  }
+
+  .lightbox-close,
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
   }
 }
 

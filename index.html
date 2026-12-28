@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Discover Pratapgarh — explore famous places, food, shopping and experiences.">
+  <meta name="theme-color" content="#0d0d0f">
+  <link rel="canonical" href="https://gopratapgarh360-boop.github.io/pratapgarh-360/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PRATAPGARH 360° | Discover Your City">
+  <meta property="og:description" content="Find the places, flavours and experiences that make Pratapgarh special.">
+  <meta property="og:url" content="https://gopratapgarh360-boop.github.io/pratapgarh-360/">
+  <meta property="og:image" content="https://gopratapgarh360-boop.github.io/pratapgarh-360/hero-collage.jpg">
+  <meta property="og:image:alt" content="A photo collage celebrating Pratapgarh">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PRATAPGARH 360° | Discover Your City">
+  <meta name="twitter:description" content="Find the places, flavours and experiences that make Pratapgarh special.">
+  <meta name="twitter:image" content="https://gopratapgarh360-boop.github.io/pratapgarh-360/hero-collage.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>PRATAPGARH 360° | Discover Your City</title>
 
   <script>
@@ -24,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 
 <body>
@@ -154,9 +167,20 @@
       aria-label="Search Pratapgarh places and businesses"
     >
 
+    <div class="search-filters" role="group" aria-label="Filter places by category">
+      <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-chip" data-filter="places" aria-pressed="false">Places</button>
+      <button type="button" class="filter-chip" data-filter="food" aria-pressed="false">Food</button>
+      <button type="button" class="filter-chip" data-filter="shopping" aria-pressed="false">Shopping</button>
+    </div>
+
     <p id="searchStatus" aria-live="polite">
       Explore places, food and shopping.
     </p>
+    <div class="search-empty-state" id="searchEmptyState" hidden>
+      <span>Can't find it? Suggest this place!</span>
+      <button type="button" class="cta-btn js-open-submit">Submit a Place ↗</button>
+    </div>
   </section>
 
   <!-- FAMOUS PLACES -->
@@ -176,10 +200,10 @@
       <article class="guide-card">
         <div class="card-slider" aria-label="Jama Masjid photos">
           <div class="slider-track">
-            <img src="images/jama-masjid-1.jpg?v=2" alt="Jama Masjid, Chowk, Pratapgarh" style="object-position: center 35%;">
-            <img src="images/jama-masjid-2.jpg?v=2" alt="Jama Masjid architecture and windows">
-            <img src="images/jama-masjid-3.jpg?v=2" alt="Jama Masjid arched entrance gate">
-            <img src="images/jama-masjid-4.jpg?v=2" alt="Jama Masjid historic plaque" style="object-position: center 45%;">
+            <img loading="lazy" decoding="async" src="images/jama-masjid-1.jpg?v=2" alt="Jama Masjid, Chowk, Pratapgarh" style="object-position: center 35%;">
+            <img loading="lazy" decoding="async" src="images/jama-masjid-2.jpg?v=2" alt="Jama Masjid architecture and windows">
+            <img loading="lazy" decoding="async" src="images/jama-masjid-3.jpg?v=2" alt="Jama Masjid arched entrance gate">
+            <img loading="lazy" decoding="async" src="images/jama-masjid-4.jpg?v=2" alt="Jama Masjid historic plaque" style="object-position: center 45%;">
           </div>
           <button type="button" class="slider-btn prev" aria-label="Previous photo">‹</button>
           <button type="button" class="slider-btn next" aria-label="Next photo">›</button>
@@ -219,9 +243,9 @@
 
         <div class="card-slider" aria-label="Belha Devi Temple photos">
           <div class="slider-track">
-            <img src="belha-devi-3.jpg?v=2" alt="Belha Devi Temple from Sai River">
-            <img src="belha-devi-2.jpg?v=2" alt="Belha Devi Temple courtyard">
-            <img src="belha-devi-4.jpg?v=2" alt="Belha Devi Temple complex">
+            <img loading="lazy" decoding="async" src="belha-devi-3.jpg?v=2" alt="Belha Devi Temple from Sai River">
+            <img loading="lazy" decoding="async" src="belha-devi-2.jpg?v=2" alt="Belha Devi Temple courtyard">
+            <img loading="lazy" decoding="async" src="belha-devi-4.jpg?v=2" alt="Belha Devi Temple complex">
           </div>
           <button type="button" class="slider-btn prev" aria-label="Previous photo">‹</button>
           <button type="button" class="slider-btn next" aria-label="Next photo">›</button>
@@ -260,7 +284,7 @@
       <!-- BHAKTI MANDIR -->
 
       <article class="guide-card">
-        <img src="images/bhakti-mandir.jpg?v=2" alt="Bhakti Mandir illuminated in gold at Kripalu Dham, Mangarh">
+        <img loading="lazy" decoding="async" src="images/bhakti-mandir.jpg?v=2" alt="Bhakti Mandir illuminated in gold at Kripalu Dham, Mangarh">
 
         <div class="guide-card-content">
           <small>SPIRITUAL PLACE</small>
@@ -276,7 +300,7 @@
       <!-- SHANI DEV DHAM -->
 
       <article class="guide-card">
-        <img src="images/shani-dev-dham.jpg?v=2" alt="Shani Dev shrine">
+        <img loading="lazy" decoding="async" src="images/shani-dev-dham.jpg?v=2" alt="Shani Dev shrine">
 
         <div class="guide-card-content">
           <small>RELIGIOUS DESTINATION</small>
@@ -292,7 +316,7 @@
       <!-- MORE LOCAL PLACES -->
 
       <article class="guide-card">
-        <img src="images/barahi-devi.jpg?v=2" alt="Maa Chauharjan (Barahi) Devi Temple, Pratapgarh">
+        <img loading="lazy" decoding="async" src="images/barahi-devi.jpg?v=2" alt="Maa Chauharjan (Barahi) Devi Temple, Pratapgarh">
 
         <div class="guide-card-content">
           <small>EXPLORE</small>
@@ -326,9 +350,9 @@
 
         <div class="card-slider" aria-label="Bottle Chaat photos">
           <div class="slider-track">
-            <img src="bottle-chaat-1.jpg?v=2" alt="Bottle Chaat - Golgappe Chaat">
-            <img src="bottle-chaat-2.jpg?v=2" alt="Bottle Chaat - Aloo Tikki Chaat">
-            <img src="bottle-chaat-3.jpg?v=2" alt="Bottle Chaat food stall">
+            <img loading="lazy" decoding="async" src="bottle-chaat-1.jpg?v=2" alt="Bottle Chaat - Golgappe Chaat">
+            <img loading="lazy" decoding="async" src="bottle-chaat-2.jpg?v=2" alt="Bottle Chaat - Aloo Tikki Chaat">
+            <img loading="lazy" decoding="async" src="bottle-chaat-3.jpg?v=2" alt="Bottle Chaat food stall">
           </div>
           <button type="button" class="slider-btn prev" aria-label="Previous photo">‹</button>
           <button type="button" class="slider-btn next" aria-label="Next photo">›</button>
@@ -359,9 +383,9 @@
 
         <div class="card-slider" aria-label="Cake Town PBH photos">
           <div class="slider-track">
-            <img src="images/cake-town-1.jpg?v=2" alt="Cake Town PBH - Chowk Bajaja storefront" style="object-position: center 55%;">
-            <img src="images/cake-town-2.jpg?v=2" alt="Cake Town PBH bakery counter">
-            <img src="images/cake-town-3.jpg?v=2" alt="Cake Town PBH dining area">
+            <img loading="lazy" decoding="async" src="images/cake-town-1.jpg?v=2" alt="Cake Town PBH - Chowk Bajaja storefront" style="object-position: center 55%;">
+            <img loading="lazy" decoding="async" src="images/cake-town-2.jpg?v=2" alt="Cake Town PBH bakery counter">
+            <img loading="lazy" decoding="async" src="images/cake-town-3.jpg?v=2" alt="Cake Town PBH dining area">
           </div>
           <button type="button" class="slider-btn prev" aria-label="Previous photo">‹</button>
           <button type="button" class="slider-btn next" aria-label="Next photo">›</button>
@@ -393,7 +417,7 @@
       <!-- GENERAL STREET FOOD -->
 
       <article class="guide-card">
-        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="Indian street food">
+        <img loading="lazy" decoding="async" src="images/street-food.jpg" alt="Indian street food">
 
         <div class="guide-card-content">
           <small>LOCAL FLAVOURS</small>
@@ -409,7 +433,7 @@
       <!-- CAFES -->
 
       <article class="guide-card">
-        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cafe interior">
+        <img loading="lazy" decoding="async" src="images/cafes.jpg" alt="Cafe interior">
 
         <div class="guide-card-content">
           <small>HANGOUT SPOTS</small>
@@ -425,7 +449,7 @@
       <!-- SWEETS -->
 
       <article class="guide-card">
-        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Dessert and cake">
+        <img loading="lazy" decoding="async" src="images/sweets.jpg" alt="Dessert and cake">
 
         <div class="guide-card-content">
           <small>SWEET CORNER</small>
@@ -454,7 +478,7 @@
     <div class="guide-grid">
 
       <article class="guide-card">
-        <img src="images/sadar-bazaar.jpg?v=2" alt="Vibrant local market street">
+        <img loading="lazy" decoding="async" src="images/sadar-bazaar.jpg?v=2" alt="Vibrant local market street">
 
         <div class="guide-card-content">
           <small>LOCAL MARKET</small>
@@ -468,7 +492,7 @@
       </article>
 
       <article class="guide-card">
-        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Clothing store">
+        <img loading="lazy" decoding="async" src="images/clothing.jpg" alt="Clothing store">
 
         <div class="guide-card-content">
           <small>FASHION</small>
@@ -482,7 +506,7 @@
       </article>
 
       <article class="guide-card">
-        <img src="images/pratapgarh-amla.jpg?v=2" alt="Fresh green Indian gooseberry (amla) on branch">
+        <img loading="lazy" decoding="async" src="images/pratapgarh-amla.jpg?v=2" alt="Fresh green Indian gooseberry (amla) on branch">
 
         <div class="guide-card-content">
           <small>LOCAL IDENTITY</small>
@@ -506,13 +530,25 @@
       <h3>Know a hidden gem in Pratapgarh?</h3>
       <p>Help us make this city guide better by sharing local discoveries.</p>
 
-      <button type="button" class="cta-btn" id="openSubmitModal">
+      <button type="button" class="cta-btn js-open-submit">
         Submit a Place ↗
       </button>
     </div>
   </section>
 
 </main>
+
+<div class="lightbox-overlay" id="photoLightbox" hidden aria-hidden="true">
+  <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photo viewer" tabindex="-1">
+    <button type="button" class="lightbox-close" aria-label="Close photo viewer">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <img loading="lazy" decoding="async" class="lightbox-image" alt="">
+      <figcaption class="lightbox-caption" aria-live="polite"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+  </div>
+</div>
 
 <!-- SUBMIT A PLACE MODAL -->
 
@@ -591,10 +627,11 @@
 <footer>
   <a href="#" class="logo">PRATAPGARH <span>360°</span></a>
   <p>Your City. Everything in One Place.</p>
+  <p class="footer-contact"><a href="mailto:gopratapgarh360@gmail.com">gopratapgarh360@gmail.com</a></p>
   <p class="copyright">© 2026 PRATAPGARH 360°. All rights reserved.</p>
 </footer>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 
 </body>
 </html>

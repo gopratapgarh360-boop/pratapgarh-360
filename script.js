@@ -58,17 +58,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // LIVE SEARCH
+  // LIVE SEARCH AND CATEGORY FILTERS
   const searchInput = document.getElementById("citySearchInput");
   const searchStatus = document.getElementById("searchStatus");
+  const searchEmptyState = document.getElementById("searchEmptyState");
+  const filterButtons = Array.from(document.querySelectorAll(".filter-chip"));
+  let activeFilter = "all";
 
-  if (searchInput && searchStatus) {
-    searchInput.addEventListener("input", () => {
+  if (searchStatus) {
+    const applySearchAndFilter = () => {
       const query = searchInput.value.trim().toLowerCase();
       let count = 0;
 
       document.querySelectorAll(".guide-card").forEach(card => {
-        const match = card.textContent.toLowerCase().includes(query);
+        const sectionId = card.closest(".guide-section")?.id;
+        const categoryMatch = activeFilter === "all" || sectionId === activeFilter;
+        const textMatch = !query || card.textContent.toLowerCase().includes(query);
+        const match = categoryMatch && textMatch;
         card.style.display = match ? "" : "none";
         if (match) count++;
       });
@@ -76,18 +82,33 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".guide-section").forEach(section => {
         const cards = section.querySelectorAll(".guide-card");
         if (cards.length === 0) {
-          section.style.display = !query ? "" : "none";
+          section.style.display = "";
           return;
         }
         const visible = Array.from(cards).some(
           card => card.style.display !== "none"
         );
-        section.style.display = !query || visible ? "" : "none";
+        section.style.display = visible ? "" : "none";
       });
 
-      searchStatus.textContent = !query
+      const isFiltering = Boolean(query) || activeFilter !== "all";
+      searchStatus.textContent = !isFiltering
         ? "Explore places, food and shopping."
         : count + " result(s) found.";
+      if (searchEmptyState) searchEmptyState.hidden = !isFiltering || count > 0;
+    };
+
+    if (searchInput) searchInput.addEventListener("input", applySearchAndFilter);
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter || "all";
+        filterButtons.forEach(chip => {
+          const selected = chip === button;
+          chip.classList.toggle("active", selected);
+          chip.setAttribute("aria-pressed", String(selected));
+        });
+        applySearchAndFilter();
+      });
     });
   }
 
@@ -169,6 +190,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
 
+    window.addEventListener("resize", () => {
+      track.scrollTo({ left: current * track.clientWidth, behavior: "auto" });
+    }, { passive: true });
+
     let ticking = false;
     track.addEventListener("scroll", () => {
       if (ticking) return;
@@ -182,8 +207,90 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   });
 
+  // FULLSCREEN PHOTO LIGHTBOX
+  const lightbox = document.getElementById("photoLightbox");
+  const lightboxDialog = lightbox?.querySelector(".lightbox-dialog");
+  const lightboxImage = lightbox?.querySelector(".lightbox-image");
+  const lightboxCaption = lightbox?.querySelector(".lightbox-caption");
+  const lightboxClose = lightbox?.querySelector(".lightbox-close");
+  const lightboxPrev = lightbox?.querySelector(".lightbox-prev");
+  const lightboxNext = lightbox?.querySelector(".lightbox-next");
+  const galleryImages = Array.from(document.querySelectorAll(".guide-card img"));
+  let lightboxIndex = 0;
+  let previousPhotoTrigger = null;
+  let swipeStartX = null;
+
+  const showLightboxPhoto = (index) => {
+    if (!galleryImages.length || !lightboxImage) return;
+    lightboxIndex = (index + galleryImages.length) % galleryImages.length;
+    const source = galleryImages[lightboxIndex];
+    lightboxImage.src = source.currentSrc || source.src;
+    lightboxImage.alt = source.alt;
+    if (lightboxCaption) {
+      lightboxCaption.textContent = `${source.alt} · ${lightboxIndex + 1} of ${galleryImages.length}`;
+    }
+  };
+
+  const openLightbox = (image) => {
+    if (!lightbox) return;
+    previousPhotoTrigger = image;
+    showLightboxPhoto(galleryImages.indexOf(image));
+    lightbox.hidden = false;
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    if (lightboxDialog) lightboxDialog.focus();
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (previousPhotoTrigger) previousPhotoTrigger.focus();
+  };
+
+  galleryImages.forEach((image, index) => {
+    image.tabIndex = 0;
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-label", `View photo: ${image.alt}`);
+    image.addEventListener("click", () => openLightbox(image));
+    image.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(image);
+      }
+    });
+    image.dataset.galleryIndex = String(index);
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => showLightboxPhoto(lightboxIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener("click", () => showLightboxPhoto(lightboxIndex + 1));
+  if (lightbox) {
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
+  if (lightboxDialog) {
+    lightboxDialog.addEventListener("touchstart", event => {
+      swipeStartX = event.changedTouches[0]?.clientX ?? null;
+    }, { passive: true });
+    lightboxDialog.addEventListener("touchend", event => {
+      if (swipeStartX === null) return;
+      const delta = event.changedTouches[0].clientX - swipeStartX;
+      if (Math.abs(delta) > 45) showLightboxPhoto(lightboxIndex + (delta < 0 ? 1 : -1));
+      swipeStartX = null;
+    }, { passive: true });
+  }
+  document.addEventListener("keydown", event => {
+    if (!lightbox || lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") showLightboxPhoto(lightboxIndex - 1);
+    if (event.key === "ArrowRight") showLightboxPhoto(lightboxIndex + 1);
+  });
+
   // SUBMIT A PLACE MODAL
-  const openSubmitBtn = document.getElementById("openSubmitModal");
+  const openSubmitBtns = Array.from(document.querySelectorAll(".js-open-submit"));
   const submitModal = document.getElementById("submitModal");
   const closeSubmitBtn = document.getElementById("closeSubmitModal");
   const submitForm = document.getElementById("submitPlaceForm");
@@ -197,9 +304,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyStatus = document.getElementById("copyStatus");
 
   let lastSummary = "";
+  let lastSubmitTrigger = null;
 
-  const openModal = () => {
+  const openModal = (event) => {
     if (!submitModal) return;
+    lastSubmitTrigger = event?.currentTarget || openSubmitBtns[0];
     submitModal.hidden = false;
     submitModal.setAttribute("aria-hidden", "false");
     submitModal.scrollTop = 0;
@@ -220,10 +329,10 @@ document.addEventListener("DOMContentLoaded", () => {
     submitModal.hidden = true;
     submitModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
-    if (openSubmitBtn) openSubmitBtn.focus();
+    if (lastSubmitTrigger) lastSubmitTrigger.focus();
   };
 
-  if (openSubmitBtn) openSubmitBtn.addEventListener("click", openModal);
+  openSubmitBtns.forEach(button => button.addEventListener("click", openModal));
   if (closeSubmitBtn) closeSubmitBtn.addEventListener("click", closeModal);
 
   if (submitModal) {

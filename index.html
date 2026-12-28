@@ -1,199 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Discover Pratapgarh — explore famous places, food, shopping and experiences.">
   <title>PRATAPGARH 360° | Discover Your City</title>
 
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('p360-theme');
+        document.documentElement.setAttribute(
+          'data-theme',
+          saved === 'light' ? 'light' : 'dark'
+        );
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    .guide-section {
-      padding: 80px 8%;
-      background: #101010;
-      color: white;
-    }
-
-    .guide-heading {
-      margin-bottom: 35px;
-    }
-
-    .guide-heading h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(30px, 5vw, 48px);
-      margin: 10px 0;
-    }
-
-    .guide-heading h2 span {
-      color: #c49b63;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-    }
-
-    .guide-card {
-      background: #1c1c1c;
-      border: 1px solid #333;
-      border-radius: 15px;
-      overflow: hidden;
-      transition: .3s ease;
-    }
-
-    .guide-card:hover {
-      transform: translateY(-7px);
-      border-color: #c49b63;
-    }
-
-    .guide-card img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .guide-card-content {
-      padding: 20px;
-    }
-
-    .guide-card-content small {
-      color: #c49b63;
-      letter-spacing: 1px;
-    }
-
-    .guide-card-content h3 {
-      margin: 10px 0;
-      font-size: 21px;
-    }
-
-    .guide-card-content p {
-      color: #aaa;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .guide-link {
-      display: inline-block;
-      margin-top: 15px;
-      color: #c49b63;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .guide-cta {
-      margin-top: 35px;
-      padding: 28px;
-      border: 1px solid #444;
-      border-radius: 15px;
-      text-align: center;
-      background: #191919;
-    }
-
-    .guide-cta h3 {
-      font-size: 23px;
-      margin-bottom: 10px;
-    }
-
-    .guide-cta p {
-      color: #aaa;
-      margin-bottom: 15px;
-    }
-
-    .guide-cta a {
-      color: #c49b63;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    /* SEARCH BAR */
-
-    .search-section {
-      padding: 45px 8%;
-      background: #101010;
-      color: white;
-    }
-
-    .search-section h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 30px;
-      margin: 12px 0 20px;
-    }
-
-    .search-section h2 span {
-      color: #c49b63;
-    }
-
-    .search-section input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 17px;
-      border: 1px solid #555;
-      border-radius: 10px;
-      background: #1c1c1c;
-      color: white;
-      font-size: 16px;
-      outline: none;
-    }
-
-    .search-section input:focus {
-      border-color: #c49b63;
-    }
-
-    #searchStatus {
-      color: #aaa;
-      font-size: 13px;
-      margin-top: 12px;
-    }
-
-    /* PHOTO GALLERY */
-
-    .card-gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 0 10px 10px;
-    }
-
-    .card-gallery img {
-      height: 120px;
-      border-radius: 10px;
-    }
-
-    @media(max-width: 600px) {
-      .guide-section {
-        padding: 60px 6%;
-      }
-
-      .guide-card img {
-        height: 175px;
-      }
-
-      .search-section {
-        padding: 35px 6%;
-      }
-    }
-  </style>
 </head>
 
 <body>
 
 <header class="navbar">
   <a href="#" class="logo">PRATAPGARH <span>360°</span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
 
-  <nav id="navMenu">
-    <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#food">Food</a>
-    <a href="#about">About</a>
-  </nav>
+  <div class="nav-right">
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#places">Places</a>
+      <a href="#food">Food</a>
+      <a href="#shopping">Shopping</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Switch to light theme"
+      aria-pressed="false"
+    >
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span class="toggle-label" id="themeLabel">Light</span>
+    </button>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </div>
 </header>
 
 <main>
@@ -254,7 +121,7 @@
 
       <a href="#food" class="category-card food">
         <span>02 / TASTE</span>
-        <h3>Food & Cafes</h3>
+        <h3>Food &amp; Cafes</h3>
         <p>Discover local flavours ↗</p>
       </a>
 
@@ -404,7 +271,7 @@
 
     <div class="guide-heading">
       <p class="eyebrow">A TASTE OF THE CITY</p>
-      <h2>Food & <span>Experiences</span></h2>
+      <h2>Food &amp; <span>Experiences</span></h2>
       <p>Explore the flavours and food culture of Pratapgarh.</p>
     </div>
 
@@ -462,7 +329,7 @@
 
         <div class="guide-card-content">
           <small>HANGOUT SPOTS</small>
-          <h3>Cafes & Coffee</h3>
+          <h3>Cafes &amp; Coffee</h3>
           <p>Find cafes and places to spend time with friends.</p>
 
           <a class="guide-link" href="https://www.google.com/maps/search/cafes+in+Pratapgarh+UP" target="_blank" rel="noopener">
@@ -478,7 +345,7 @@
 
         <div class="guide-card-content">
           <small>SWEET CORNER</small>
-          <h3>Sweets & Desserts</h3>
+          <h3>Sweets &amp; Desserts</h3>
           <p>Explore sweet shops, bakeries and dessert destinations.</p>
 
           <a class="guide-link" href="https://www.google.com/maps/search/sweet+shops+Pratapgarh+UP" target="_blank" rel="noopener">
@@ -496,7 +363,7 @@
 
     <div class="guide-heading">
       <p class="eyebrow">SHOP LOCAL</p>
-      <h2>Markets & <span>Shopping</span></h2>
+      <h2>Markets &amp; <span>Shopping</span></h2>
       <p>Explore markets, local products and shopping destinations.</p>
     </div>
 
@@ -521,7 +388,7 @@
 
         <div class="guide-card-content">
           <small>FASHION</small>
-          <h3>Clothing & Fashion</h3>
+          <h3>Clothing &amp; Fashion</h3>
           <p>Discover clothing shops and fashion stores around the city.</p>
 
           <a class="guide-link" href="https://www.google.com/maps/search/clothing+stores+Pratapgarh+UP" target="_blank" rel="noopener">
